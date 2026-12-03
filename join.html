@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>グループへの招待 | Famlog</title>
+  <link rel="stylesheet" href="legal.css">
+  <meta name="description" content="Famlog のグループに招待されています。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbfcfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <style>
+    .join { max-width: 420px; margin: 0 auto; padding: 32px 20px 48px; text-align: center; }
+    .join img.app { display: block; margin: 0 auto; width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 8px 24px -10px rgba(0,0,0,.3); }
+    .join h1 { font-size: 22px; margin: 18px 0 8px; }
+    .join p { line-height: 1.7; }
+    .join .open { display: block; margin: 22px 0 10px; padding: 15px; border-radius: 16px; background: #19c36a; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+    .join .code { margin: 18px 0 6px; padding: 14px; border-radius: 16px; background: rgba(127,127,127,.12); font-size: 24px; font-weight: 800; letter-spacing: .16em; font-variant-numeric: tabular-nums; user-select: all; }
+    .join .stores { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .join .stores a { padding: 11px 16px; border-radius: 14px; border: 1.5px solid currentColor; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .join small { display: block; opacity: .7; }
+  </style>
+</head>
+<body>
+<main class="join">
+  <img class="app" src="images/icon.png" alt="Famlog">
+  <h1>Famlog のグループに招待されています</h1>
+  <p id="lead">下のボタンを押すと Famlog が開き、グループに参加するかを確認できます。</p>
+  <a class="open" id="open" href="famlog://join">Famlog で開く</a>
+  <div id="codeBox" hidden>
+    <p class="code" id="code"></p>
+    <small>アプリが開かないときは、Famlog の「招待コードで参加」に、このコードを入れてください。</small>
+  </div>
+  <p style="margin-top:26px">Famlog をまだ入れていない方は、こちらから入れてください。入れたあとで、もう一度このページのボタンを押してください。</p>
+  <div class="stores">
+    <a href="https://apps.apple.com/jp/app/id6818850324">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.famlog.app">Google Play</a>
+  </div>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get("code") || "";
+    var code = raw.replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z0-9]{4,16}$/.test(code)) {
+      document.getElementById("lead").textContent = "招待のリンクが正しくありません。招待してくれた人に、もう一度送ってもらってください。";
+      document.getElementById("open").hidden = true;
+      return;
+    }
+    var appUrl = "famlog://join?code=" + encodeURIComponent(code);
+    document.getElementById("open").href = appUrl;
+    document.getElementById("code").textContent = code.length === 10 ? code.slice(0, 5) + "-" + code.slice(5) : code;
+    document.getElementById("codeBox").hidden = false;
+    // 開いたときに、一度だけアプリを開いてみる（入っていなければ、このページがそのまま残る）
+    setTimeout(function () { location.href = appUrl; }, 300);
+  })();
+</script>
+</body>
+</html>

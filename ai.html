@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI アプリから予定を入れる | Famlog</title>
+  <link rel="stylesheet" href="legal.css">
+  <meta name="description" content="Claude や ChatGPT などの AI アプリから、Famlog のカレンダーに予定を入れたり、予定を聞いたりする方法です。">
+  <meta name="theme-color" content="#fbfcfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <script>
+    try { if (window.self !== window.top) document.documentElement.setAttribute("data-embed", ""); } catch (e) { document.documentElement.setAttribute("data-embed", ""); }
+  </script>
+  <style>
+    .url { display: flex; gap: 8px; align-items: center; margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; user-select: all; }
+    .url button { flex: none; padding: 7px 12px; border: 0; border-radius: 10px; background: var(--btn); color: var(--on-btn); font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+    .say { margin: 8px 0; padding: 10px 14px; border-radius: 14px; background: var(--brand-soft); }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="32" height="32">Famlog</a>
+    <nav class="site-nav" aria-label="メニュー">
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシー</a>
+      <a class="wide" href="terms.html">利用規約</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <header class="page-hero">
+    <p class="eyebrow">Famlog の使い方</p>
+    <h1>AI アプリから予定を入れる</h1>
+    <p class="lead">Claude や ChatGPT などの AI アプリと Famlog をつなぐと、話しかけるだけで、マイカレンダーに予定を入れたり、予定を聞いたりできます。</p>
+  </header>
+
+  <h2 id="what">できること</h2>
+  <div class="say">「来週の水曜 10時に、はるの歯医者を入れて」</div>
+  <div class="say">「今月の予定で、病院のものを教えて」</div>
+  <div class="say">「金曜の保育園の面談を 15時に変えて」</div>
+  <ul>
+    <li>マイカレンダーの予定を見る・入れる・変える・消すことができます</li>
+    <li>グループの予定・タスク・気持ちの記録は、AI アプリからは見られません</li>
+    <li>アプリの「ログインしてデータを保存」を使っているときに、アプリへ反映されます</li>
+  </ul>
+
+  <h2 id="limit">使える回数</h2>
+  <p>予定を見る・入れる・変える・消すを、それぞれ1回と数えます。</p>
+  <ul>
+    <li>無料：1日3回まで</li>
+    <li>Famlog プラス：回数を気にせず使えます</li>
+  </ul>
+  <p class="note">※回数は日本時間の0時に戻ります。</p>
+
+  <h2 id="url">つなぐ先のアドレス</h2>
+  <p>AI アプリの設定で、次のアドレスを入れます。</p>
+  <div class="url"><span id="mcp">https://fzxvdywfabcbggufampj.supabase.co/functions/v1/famlog-mcp</span><button type="button" id="copy">コピー</button></div>
+
+  <h2 id="claude">Claude でつなぐ</h2>
+  <ol class="steps">
+    <li>パソコンのブラウザで claude.ai を開き、設定の「コネクタ」を開く</li>
+    <li>「カスタムコネクタを追加」を押し、名前に「Famlog」、URL に上のアドレスを入れて追加する</li>
+    <li>追加した Famlog の「連携」を押す</li>
+    <li>Famlog の画面が開いたら、スマホのカメラで QR コードを読み取り、Famlog のアプリで「許可する」を押す</li>
+  </ol>
+  <p class="note">※一度つなぐと、スマホの Claude アプリでも使えます。スマホだけでつなぐときは、QR コードの代わりに「Famlog で許可する」のボタンを押してください。</p>
+
+  <h2 id="chatgpt">ChatGPT でつなぐ</h2>
+  <ol class="steps">
+    <li>パソコンのブラウザで chatgpt.com を開き、設定の「アプリとコネクタ」を開く</li>
+    <li>詳細設定で開発者モードをオンにし、「作成」から、名前に「Famlog」、URL に上のアドレスを入れる（認証は OAuth）</li>
+    <li>Famlog の画面が開いたら、スマホのカメラで QR コードを読み取り、Famlog のアプリで「許可する」を押す</li>
+  </ol>
+  <p class="note">※AI アプリの画面や名前は、変わることがあります。カスタムコネクタ（MCP）に対応した AI アプリなら、同じアドレスでつなげます。</p>
+
+  <h2 id="stop">つなぐのをやめる</h2>
+  <p>AI アプリの設定のコネクタの一覧から、Famlog を外してください。</p>
+
+  <h2 id="trouble">うまくいかないときは</h2>
+  <ul>
+    <li>Famlog のアプリにログインしてから、もう一度つないでください</li>
+    <li>QR コードを読み取っても進まないときは、アプリを最新版にアップデートしてください</li>
+    <li>それでも解決しないときは、<a href="support.html#contact">お問い合わせ</a>からご連絡ください</li>
+  </ul>
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = document.getElementById("mcp").textContent;
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = "コピーしました";
+      setTimeout(function () { b.textContent = "コピー"; }, 1600);
+    }).catch(function () {});
+  });
+</script>
+</body>
+</html>

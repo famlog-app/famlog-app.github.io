@@ -31,12 +31,12 @@
   <a class="open" id="open" href="famlog://join">Famlog で開く</a>
   <div id="codeBox" hidden>
     <p class="code" id="code"></p>
-    <small>アプリが開かないときは、Famlog の「招待コードで参加」に、このコードを入れてください。</small>
+    <small>アプリが開かないときは、Famlog のグループのメニューの「招待コードで参加」に、このコードを入れてください。</small>
   </div>
   <p style="margin-top:26px">Famlog をまだ入れていない方は、こちらから入れてください。入れたあとで、もう一度このページのボタンを押してください。</p>
   <div class="stores">
     <a href="https://apps.apple.com/jp/app/id6818850324">App Store</a>
-    <a href="https://play.google.com/store/apps/details?id=com.famlog.app">Google Play</a>
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.famlog.app">Google Play</a>
   </div>
 </main>
 <script>
@@ -49,7 +49,13 @@
       return;
     }
     var appUrl = "famlog://join?code=" + encodeURIComponent(code);
-    document.getElementById("open").href = appUrl;
+    // Google Play から入れた人にも招待が続くように、ストアのリンクに招待コードを付ける（アプリが最初に開いたときに読む）
+    var playUrl = "https://play.google.com/store/apps/details?id=com.famlog.app&referrer=" + encodeURIComponent("invite_code=" + code);
+    document.getElementById("play").href = playUrl;
+    // Android は、famlog:// のリンクを開けないアプリ内の画面があるので、Android の決まりの書き方にする。入っていなければ Google Play へ進む
+    document.getElementById("open").href = /Android/i.test(navigator.userAgent)
+      ? "intent://join?code=" + encodeURIComponent(code) + "#Intent;scheme=famlog;package=com.famlog.app;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end"
+      : appUrl;
     document.getElementById("code").textContent = code.length === 10 ? code.slice(0, 5) + "-" + code.slice(5) : code;
     document.getElementById("codeBox").hidden = false;
     // 開いたときに、一度だけアプリを開いてみる（入っていなければ、このページがそのまま残る）
